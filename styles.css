@@ -1,90 +1,24 @@
 :root {
-    --bg-color: #121212;
-    --column-bg: #1e1e1e;
-    --card-bg: #2d2d2d;
-    --text-color: #e0e0e0;
-    --accent-color: #bb86fc;
-    --border-color: #333;
-    --hover-color: #3d3d3d;
-
-    /* Column Accents */
-    --todo-accent: #ff5252;
-    --inprogress-accent: #4cc9f0;
-    --done-accent: #4caf50;
-}
-
-    /* Column Specific Styling */
-#todo { border-top: 4px solid var(--todo-accent); }
-#inprogress { border-top: 4px solid var(--inprogress-accent); }
-#done { border-top: 4px solid var(--done-accent); }
-
-.color-selector {
-    display: flex;
-    gap: 8px;
-}
-
-.color-btn {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    border: 2px solid transparent;
-    cursor: pointer;
-    transition: transform 0.2s, border-color 0.2s;
-}
-
-.color-btn:hover {
-    transform: scale(1.2);
-    border-color: white;
-}
-
-.color-btn[data-color="blue"] { background-color: blue; }
-.color-btn[data-color="green"] { background-color: green; }
-.color-btn[data-color="purple"] { background-color: purple; }
-.color-btn[data-color="red"] { background-color: red; }
-
-#clearAllBtn {
-    margin-top: 15px;
-    padding: 8px 16px;
-    background-color: transparent;
-    border: 1px solid #ff5252;
-    color: #ff5252;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-
-#clearAllBtn:hover {
-    background-color: #ff5252;
-    color: white;
-}
-
-.trash-zone {
-    margin-top: 40px;
-    padding: 30px;
-    border: 2px dashed var(--border-color);
-    border-radius: 12px;
-    width: 80%;
-    max-width: 600px;
-    text-align: center;
-    transition: all 0.3s ease;
-}
-
-.trash-zone.drag-over {
-    background-color: rgba(255, 82, 82, 0.1);
-    border-color: #ff5252;
-    transform: scale(1.02);
+    --bg-color: #0f172a;
+    --column-bg: #1e293b;
+    --card-bg: #334155;
+    --text-color: #f8fafc;
+    --accent-color: #8b5cf6;
+    --border-color: #475569;
+    --hover-color: #4f46e5;
+    --todo-accent: #ef4444;
+    --inprogress-accent: #3b82f6;
+    --done-accent: #10b981;
 }
 
 * {
-<|channel>thought
-
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background-color: var(--bg-color);
     color: var(--text-color);
     display: flex;
@@ -95,7 +29,7 @@ body {
 }
 
 header {
-    margin-bottom: 40px;
+    margin-bottom: 30px;
     text-align: center;
     width: 100%;
     max-width: 800px;
@@ -103,14 +37,40 @@ header {
 
 h1 {
     font-size: 2.5rem;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     color: var(--accent-color);
+}
+
+.progress-container {
+    width: 100%;
+    max-width: 600px;
+    background: var(--column-bg);
+    height: 20px;
+    border-radius: 10px;
+    margin: 20px auto;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-color), #a855f7);
+    transition: width 0.5s ease;
+}
+
+.stats-text {
+    font-size: 0.9rem;
+    margin-top: 5px;
+    color: #94a3b8;
 }
 
 .input-group {
     display: flex;
     gap: 10px;
     justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
 }
 
 input[type="text"] {
@@ -130,22 +90,60 @@ input[type="text"]:focus {
 button#addTaskBtn {
     padding: 12px 24px;
     background-color: var(--accent-color);
-    color: #000;
+    color: white;
     border: none;
     border-radius: 8px;
     font-weight: bold;
     cursor: pointer;
-    transition: opacity 0.2s;
+    transition: transform 0.1s, background 0.2s;
 }
 
 button#addTaskBtn:hover {
-    opacity: 0.9;
+    background-color: var(--hover-color);
+    transform: translateY(-1px);
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+#clearAllBtn, #resetPlanBtn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: bold;
+}
+
+#clearAllBtn {
+    background-color: transparent;
+    border: 1px solid #ef4444;
+    color: #ef4444;
+}
+
+#clearAllBtn:hover {
+    background-color: #ef4444;
+    color: white;
+}
+
+#resetPlanBtn {
+    background-color: transparent;
+    border: 1px solid #10b981;
+    color: #10b981;
+}
+
+#resetPlanBtn:hover {
+    background-color: #10b981;
+    color: white;
 }
 
 .board {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
     width: 100%;
     max-width: 1200px;
 }
@@ -153,34 +151,43 @@ button#addTaskBtn:hover {
 .column {
     background-color: var(--column-bg);
     padding: 20px;
-    border-radius: 12px;
+    border-radius: 16px;
     border: 1px solid var(--border-color);
     display: flex;
     flex-direction: column;
-    min-height: 400px;
+    min-height: 500px;
 }
+
+#todo { border-top: 6px solid var(--todo-accent); }
+#inprogress { border-top: 6px solid var(--inprogress-accent); }
+#done { border-top: 6px solid var(--done-accent); }
 
 .column h2 {
     margin-bottom: 20px;
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     padding-bottom: 10px;
-    border-bottom: 2px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
     text-align: center;
 }
 
 .task-list {
     flex-grow: 1;
-    min-height: 300px;
+    min-height: 400px;
 }
 
 .task-card {
     background-color: var(--card-bg);
-    padding: 15px;
-    border-radius: 8px;
+    padding: 16px;
+    border-radius: 12px;
     margin-bottom: 12px;
     cursor: grab;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-    transition: transform 0.1s ease;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    transition: transform 0.1s ease, border-color 0.2s;
+    border: 1px solid transparent;
+}
+
+.task-card:hover {
+    border-color: var(--accent-color);
 }
 
 .task-card:active {
@@ -189,20 +196,52 @@ button#addTaskBtn:hover {
 
 .task-card.dragging {
     opacity: 0.5;
+    transform: scale(0.98);
+}
+
+.card-header {
+    font-size: 1rem;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    margin-bottom: 8px;
+    background: var(--accent-color);
+    color: white;
 }
 
 .task-card .delete-btn {
-    margin-top: 10px;
+    margin-top: 12px;
     background: transparent;
-    border: 1px solid #ff5252;
-    color: #ff5252;
+    border: 1px solid #ef4444;
+    color: #ef4444;
     padding: 4px 8px;
-    font-size: 0.8rem;
-    border-radius: 4px;
+    font-size: 0.75rem;
+    border-radius: 6px;
     cursor: pointer;
 }
 
 .task-card .delete-btn:hover {
-    background: #ff5252;
+    background: #ef4442;
     color: white;
+}
+
+.trash-zone {
+    margin-top: 40px;
+    padding: 30px;
+    border: 2px dashed var(--border-color);
+    border-radius: 16px;
+    width: 80%;
+    max-width: 600px;
+    text-align: center;
+}
+
+.trash-zone.drag-over {
+    background-color: rgba(239, 68, 68, 0.1);
+    border-color: #ef4444;
 }

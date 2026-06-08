@@ -3,23 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modern Kanban Board</title>
+    <title>Workout Kanban</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <header>
-        <h1>Kanban Board</h1>
+        <h1>Training Program</h1>
+        <div class="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+        <div class="stats-text" id="stats-text">0% Complete</div>
+        
         <div class="input-group">
-            <input type="text" id="taskInput" placeholder="Enter a new task..." aria-label="New task input">
-            <div class="color-selector">
-                <button class="color-btn" data-color="blue" title="Blue"></button>
-                <button class="color-btn" data-color="green" title="Green"></button>
-                <button class="color-btn" data-color="purple" title="Purple"></button>
-                <button class="color-btn" data-color="red" title="Red"></button>
-            </div>
+            <input type="text" id="taskInput" placeholder="Add a specific exercise..." aria-label="New task input">
             <button id="addTaskBtn">Add Task</button>
         </div>
-        <button id="clearAllBtn">Clear All Tasks</button>
+
+        <div class="controls">
+            <button id="clearAllBtn">Clear All Tasks</button>
+            <button id="resetPlanBtn">Reset to Training Plan</button>
+        </div>
     </header>
 
     <main class="board">
