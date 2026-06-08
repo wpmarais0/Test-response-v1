@@ -2,8 +2,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const taskInput = document.getElementById('taskInput');
     const addTaskBtn = document.getElementById('addTaskBtn');
     const columns = ['todo', 'inprogress', 'done'];
+    const trashZone = document.getElementById('trash-zone');
 
     // Load initial data from localStorage
+
     let boardData = JSON.parse(localStorage.getItem('kanbanBoard')) || {
         todo: [],
         inprogress: [],

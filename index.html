@@ -11,8 +11,15 @@
         <h1>Kanban Board</h1>
         <div class="input-group">
             <input type="text" id="taskInput" placeholder="Enter a new task..." aria-label="New task input">
+            <div class="color-selector">
+                <button class="color-btn" data-color="blue" title="Blue"></button>
+                <button class="color-btn" data-color="green" title="Green"></button>
+                <button class="color-btn" data-color="purple" title="Purple"></button>
+                <button class="color-btn" data-color="red" title="Red"></button>
+            </div>
             <button id="addTaskBtn">Add Task</button>
         </div>
+        <button id="clearAllBtn">Clear All Tasks</button>
     </header>
 
     <main class="board">
@@ -29,6 +36,10 @@
             <div class="task-list" id="done-list"></div>
         </div>
     </main>
+
+    <div id="trash-zone" class="trash-zone">
+        <span>Trash Zone</span>
+    </div>
 
     <script src="script.js"></script>
 </body>

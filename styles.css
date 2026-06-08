@@ -6,9 +6,78 @@
     --accent-color: #bb86fc;
     --border-color: #333;
     --hover-color: #3d3d3d;
+
+    /* Column Accents */
+    --todo-accent: #ff5252;
+    --inprogress-accent: #4cc9f0;
+    --done-accent: #4caf50;
+}
+
+    /* Column Specific Styling */
+#todo { border-top: 4px solid var(--todo-accent); }
+#inprogress { border-top: 4px solid var(--inprogress-accent); }
+#done { border-top: 4px solid var(--done-accent); }
+
+.color-selector {
+    display: flex;
+    gap: 8px;
+}
+
+.color-btn {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.color-btn:hover {
+    transform: scale(1.2);
+    border-color: white;
+}
+
+.color-btn[data-color="blue"] { background-color: blue; }
+.color-btn[data-color="green"] { background-color: green; }
+.color-btn[data-color="purple"] { background-color: purple; }
+.color-btn[data-color="red"] { background-color: red; }
+
+#clearAllBtn {
+    margin-top: 15px;
+    padding: 8px 16px;
+    background-color: transparent;
+    border: 1px solid #ff5252;
+    color: #ff5252;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#clearAllBtn:hover {
+    background-color: #ff5252;
+    color: white;
+}
+
+.trash-zone {
+    margin-top: 40px;
+    padding: 30px;
+    border: 2px dashed var(--border-color);
+    border-radius: 12px;
+    width: 80%;
+    max-width: 600px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.trash-zone.drag-over {
+    background-color: rgba(255, 82, 82, 0.1);
+    border-color: #ff5252;
+    transform: scale(1.02);
 }
 
 * {
+<|channel>thought
+
     box-sizing: border-box;
     margin: 0;
     padding: 0;
