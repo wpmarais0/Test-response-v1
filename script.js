@@ -74,9 +74,6 @@ document.addEventListener('DOMContentLoaded', () => {
         renderBoard();
     }
 
-    // Render the board initially
-    renderBoard();
-
     // Function to save current state to localStorage
     function saveToLocalStorage() {
         localStorage.setItem('kanbanBoard', JSON.stringify(boardData));
@@ -94,6 +91,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 listElement.appendChild(card);
             });
         });
+
+        // Track live progress changes across the columns
+        updateDoneTasksProgress();
     }
 
     // Helper to create a task card element
@@ -191,4 +191,78 @@ document.addEventListener('DOMContentLoaded', () => {
         boardData = { todo: [], inprogress: [], done: [] };
         seedInitialPlan();
     });
+
+    // --- PROGRESS BAR LOGIC ---
+    function updateDoneTasksProgress() {
+        const todoCount = boardData.todo.length;
+        const inProgressCount = boardData.inprogress.length;
+        const doneCount = boardData.done.length;
+        const total = todoCount + inProgressCount + doneCount;
+        
+        const percentage = total === 0 ? 0 : Math.round((doneCount / total) * 100);
+        
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        
+        if (progressBar && progressText) {
+            progressBar.style.width = `${percentage}%`;
+            progressText.innerText = `${percentage}% Completed`;
+        }
+    }
+
+    // --- FOCUS TIMER LOGIC ---
+    let timerInterval;
+    let timeLeft = 25 * 60; // 25 minutes
+    let isTimerRunning = false;
+
+    function updateTimerDisplay() {
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        const displayString = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        const displayElement = document.getElementById('timer-display');
+        if (displayElement) {
+            displayElement.innerText = displayString;
+        }
+    }
+
+    function startTimer() {
+        if (isTimerRunning) return;
+        isTimerRunning = true;
+        timerInterval = setInterval(() => {
+            if (timeLeft > 0) {
+                timeLeft--;
+                updateTimerDisplay();
+            } else {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                alert("Time's up! Set complete or time to move columns!");
+            }
+        }, 1000);
+    }
+
+    function pauseTimer() {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+    }
+
+    function resetTimer() {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        timeLeft = 25 * 60;
+        updateTimerDisplay();
+    }
+
+    // Attach Timer Button Event Listeners
+    document.getElementById('start-timer-btn')?.addEventListener('click', startTimer);
+    document.getElementById('pause-timer-btn')?.addEventListener('click', pauseTimer);
+    document.getElementById('reset-timer-btn')?.addEventListener('click', resetTimer);
+
+    // Initial renders on load
+    renderBoard();
+    updateTimerDisplay();
 });
+
+// Out-of-scope utility function
+function calculateDailyProteinTarget(bodyWeight) {
+    return bodyWeight * 2.2;
+}
